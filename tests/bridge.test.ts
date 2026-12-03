@@ -133,7 +133,7 @@ beforeEach(() => {
   runtime.SystemInfo = { platform: 'iOS' }
 })
 
-describe('0.5.1 version and v3 contract parity', () => {
+describe('0.5.2 version and v3 contract parity', () => {
   it('keeps package.json, iOS binary metadata, and Android dependency at their versions', () => {
     const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
       version: string
@@ -151,7 +151,7 @@ describe('0.5.1 version and v3 contract parity', () => {
       'utf8',
     )
 
-    expect(pkg.version).toBe('0.5.1')
+    expect(pkg.version).toBe('0.5.2')
     // The contract types may move ahead of the bridge; it needs the signal names of 0.6.0 on.
     const [typesMajor, typesMinor] = typesPkg.version.split('.').map(Number)
     expect(typesMajor === 0 && (typesMinor ?? 0) >= 6).toBe(true)
@@ -167,9 +167,9 @@ describe('0.5.1 version and v3 contract parity', () => {
     const rules = readFileSync(new URL('../android/consumer-rules.pro', import.meta.url), 'utf8')
     expect(rules).toContain('-dontwarn io.fingerly.sdk.appchecks.**')
     expect(rules).toContain('-dontwarn io.fingerly.sdk.playintegrity.**')
-    expect(androidGradle).toContain('implementation("io.fingerly:fingerly:0.5.0")')
-    expect(androidGradle).toContain('compileOnly("io.fingerly:fingerly-app-checks:0.5.0")')
-    expect(androidGradle).toContain('compileOnly("io.fingerly:fingerly-play-integrity:0.5.0")')
+    expect(androidGradle).toContain('implementation("io.fingerly:fingerly:0.5.1")')
+    expect(androidGradle).toContain('compileOnly("io.fingerly:fingerly-app-checks:0.5.1")')
+    expect(androidGradle).toContain('compileOnly("io.fingerly:fingerly-play-integrity:0.5.1")')
   })
 
   it('says an Android erasure also needs "Erase a visitor", since Android 0.5.0 links reinstalls', () => {
